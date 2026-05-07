@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-function SearchBar({ onSearch }) {
+function SearchBar({ onSearch, loading = false }) {
   const [query, setQuery] = useState('')
 
   const handleSubmit = (e) => {
@@ -17,8 +17,12 @@ function SearchBar({ onSearch }) {
         placeholder="Search for a food..."
         value={query}
         onChange={(e) => setQuery(e.target.value)}
+        aria-label="Search for a food"
+        disabled={loading}
       />
-      <button type="submit">Search</button>
+      <button type="submit" disabled={loading}>
+        {loading ? 'Searching...' : 'Search'}
+      </button>
     </form>
   )
 }

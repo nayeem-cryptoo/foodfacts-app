@@ -2,7 +2,7 @@ import FoodCard from './FoodCard'
 
 function FoodList({ products }) {
   if (!products || products.length === 0) {
-    return <p className="empty">No results found. Try a different search.</p>
+    return null
   }
 
   return (
